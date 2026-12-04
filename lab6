@@ -7,12 +7,13 @@ mhv_median = df['median_house_value'].median()
 print("Median House Value:", mhv_median)
 
 median_rooms = df["total_rooms"].median()
+print(" Rooms less than 500:")
+print(df.loc[df["total_rooms"] < 500, "total_rooms"])
 
-for x in df.index:
-  if df.loc[x, "total_rooms"] < 500:
-    print(df.loc[x, "total_rooms"])
-    df.loc[x, "total_rooms"] = median_rooms
+df.loc[df["total_rooms"] < 500, "total_rooms"] = median_rooms
 
+
+print("Houses with median age < 25")
 young_houses = df[df["housing_median_age"] < 25]
 print(young_houses)
 
